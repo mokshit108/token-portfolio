@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer base {
+  * {
+    /* Set default border color without relying on custom Tailwind utilities */
+    border-color: #E5E7EB; /* matches gray-200 */
+  }
+  body {
+    /* Set default background and text colors without custom utilities */
+    background-color: #f9fafb; /* matches gray-50 */
+    color: #111827; /* matches gray-900 */
+    margin: 0;
+    min-width: 420px;
+    min-height: 100vh;
+    
+  font-family: 'Inter', sans-serif;
+
+  }
+}

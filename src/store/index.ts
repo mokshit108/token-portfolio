@@ -1,0 +1,21 @@
+import { configureStore } from '@reduxjs/toolkit'
+import portfolioReducer from './slices/portfolioSlice'
+import tokensReducer from './slices/tokensSlice'
+import walletReducer from './slices/walletSlice'
+
+export const store = configureStore({
+  reducer: {
+    portfolio: portfolioReducer,
+    tokens: tokensReducer,
+    wallet: walletReducer,
+  },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: {
+        ignoredActions: ['persist/PERSIST'],
+      },
+    }),
+})
+
+export type RootState = ReturnType<typeof store.getState>
+export type AppDispatch = typeof store.dispatch
